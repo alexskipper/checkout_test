@@ -18,10 +18,17 @@ export class BulkPriceRule extends DiscountRule {
     this.discountPrice = discountPrice;
   }
 
+  /**
+   * SKU check
+   */
   public appliesTo(sku: string): boolean {
     return sku === this.sku;
   }
 
+  /**
+   * If the quantity meets or exceeds the minimum quantity,
+   * apply the bulk discount price; otherwise, return the regular price
+   */
   public calculatePrice(qty: number, product: Product): number {
     if (qty >= this.minQty) {
       return this.discountPrice * qty;

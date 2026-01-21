@@ -18,10 +18,17 @@ export class BuyXGetYFreeRule extends DiscountRule {
     this.payQty = payQty;
   }
 
+  /**
+   * SKU check
+   */
   public appliesTo(sku: string): boolean {
     return sku === this.sku;
   }
 
+  /**
+   * Split qty into groups of buyQty, for each group only pay for payQty
+   * Add any remaining items that don't make up a full group
+   */
   public calculatePrice(qty: number, product: Product): number {
     const groups = Math.floor(qty / this.buyQty);
     const remaining = qty % this.buyQty;
