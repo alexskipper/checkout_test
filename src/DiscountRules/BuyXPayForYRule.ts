@@ -6,7 +6,7 @@ import { DiscountRule } from "./DiscountRule";
  *
  * For every X items purchased, only pay for Y items
  */
-export class BuyXGetYFreeRule extends DiscountRule {
+export class BuyXPayForYRule extends DiscountRule {
   private sku: string;
   private buyQty: number;
   private payQty: number;

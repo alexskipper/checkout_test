@@ -1,6 +1,6 @@
 import { Checkout } from "./Checkout/Checkout";
 import { BulkPriceRule } from "./DiscountRules/BulkPriceRule";
-import { BuyXGetYFreeRule } from "./DiscountRules/BuyXGetYFreeRule";
+import { BuyXPayForYRule } from "./DiscountRules/BuyXPayForYRule";
 import { DiscountRule } from "./DiscountRules/DiscountRule";
 import { Product } from "./Product/Product";
 
@@ -14,7 +14,7 @@ const products: { [sku: string]: Product } = {
 
 const discountRulesBySku: Map<string, Array<DiscountRule>> = new Map();
 discountRulesBySku.set("9780201835953", [new BulkPriceRule("9780201835953", 10, 21.99)]);
-discountRulesBySku.set("9781430219484", [new BuyXGetYFreeRule("9781430219484", 3, 2)]);
+discountRulesBySku.set("9781430219484", [new BuyXPayForYRule("9781430219484", 3, 2)]);
 
 const checkout = new Checkout(products, discountRulesBySku);
 
